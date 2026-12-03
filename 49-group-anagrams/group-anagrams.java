@@ -2,9 +2,11 @@ class Solution {
     public List<List<String>> groupAnagrams(String[] strs) {
         HashMap<String, List<String>> hm = new HashMap<>();
         for(String str: strs){
-            char[] s = str.toCharArray();
-            Arrays.sort(s);
-            String key = new String(s);
+            int[] freq = new int[26];
+            for(char ch: str.toCharArray()){
+                freq[ch-'a']++;
+            }
+            String key = Arrays.toString(freq);
             hm.putIfAbsent(key,new ArrayList<>());
             hm.get(key).add(str);
         }
