@@ -6,15 +6,11 @@ class Solution {
             str.append(s.charAt(i));
             i++;
             if(i<s.length() && Character.isDigit(s.charAt(i))){
-                str.append(shift(s.charAt(i-1),s.charAt(i)));
+                str.append((char)(s.charAt(i-1)+(s.charAt(i)-'0')));
                 i++;
             }
         }
         return str.toString();
         
-    }
-    public char shift(char ch, char x){
-        int y = x-'0';
-        return (char)(ch+y);
     }
 }
