@@ -12,9 +12,9 @@ class Solution {
         }
         while(low<=high){
             int mid = low +(high-low)/2;
-            long sum=0;
+            int sum=0;
             for(int num: nums){
-                sum+=((long)num+mid-1)/mid;
+                sum+=(num+mid-1)/mid;
             }
             if(sum<=threshold){
                 res=mid;
