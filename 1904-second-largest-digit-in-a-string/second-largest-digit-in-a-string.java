@@ -3,7 +3,7 @@ class Solution {
         int res=-1;
         int max= -1;
         for(char ch : s.toCharArray()){
-            if(ch>=48 && ch<=57){
+            if(Character.isDigit(ch)){
                 int x = ch -'0';
                 if(x>max){
                     res=max;
